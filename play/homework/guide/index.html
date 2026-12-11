@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>妈，我在写作业！ · 偷看指南</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#242f2b;--paper:#fff9e9;--line:#d6ccaf;--accent:#ffcb42}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(10px,4vw,52px);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #087ab0;outline-offset:2px}
+.book{width:min(940px,100%);background:var(--paper);border:2px solid var(--ink);border-radius:13px;box-shadow:0 6px #18201c;overflow:hidden}
+header,footer,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:10px clamp(14px,3vw,28px)}header{color:#fff5de;background:var(--ink)}header strong{font-size:15px}header small{margin-left:9px;color:#dfddcf;font-size:13px}header button,.devices button,.tabs button{border:0;background:transparent}header button{color:inherit;font-size:13px;min-height:38px}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 clamp(10px,2vw,23px);gap:10px}.tabs button{padding:10px 4px;min-height:44px;font-size:14px;color:#536158;border-bottom:3px solid transparent}.tabs button[aria-current=true]{border-color:#996100;color:var(--ink);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);align-items:start;gap:clamp(18px,3vw,34px);padding:clamp(14px,3vw,28px)}
+.toolbar{margin-bottom:9px}h1{margin:0;font-size:18px;line-height:1.35}.devices{display:flex;padding:2px;border:1px solid #a6ab9c;border-radius:6px}.devices button{font-size:13px;padding:4px 9px;min-height:32px;border-radius:4px}.devices button[aria-pressed=true]{color:white;background:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(98px,30%) 1fr;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.keys{display:flex;flex-wrap:wrap;align-items:center;gap:3px}
+kbd{font:750 16px/1.35 system-ui;color:var(--ink);background:#ffecb3;border:1px solid #9a885d;border-bottom:3px solid #81704b;border-radius:5px;padding:3px 7px;min-width:28px;text-align:center}
+.action{display:block;font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:750}.detail,.scene figcaption{font-size:14px;line-height:1.55;color:#536056}.detail{display:block;margin-top:3px}.scene{margin:4px 0 0}.art{width:100%;aspect-ratio:1.5;border-radius:6px;background-image:url("./scenes.png");background-size:200% 200%}.scene figcaption{margin-top:8px}
+footer{border-top:1px solid var(--line)}#counter{font-size:13px;color:#586459}.actions{display:flex;gap:8px}.btn{border:1px solid #788174;padding:6px 13px;min-height:40px;background:transparent;border-radius:6px;font-size:14px;font-weight:600}.primary{background:var(--accent);border-color:#786324}#done{text-align:center;padding:40px}#done p{font-size:15px}[hidden]{display:none!important}
+@media(max-width:640px){body{padding:7px}.tabs{gap:0;justify-content:space-between}.tabs button{font-size:13px}main{grid-template-columns:1fr;gap:12px}.scene{margin:0;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}.art{width:80px;flex:none}.scene figcaption{margin:0}.row{grid-template-columns:112px 1fr;gap:10px;padding:11px 0}.action{font-size:19px}kbd{font-size:15px;min-width:23px;padding:2px 5px}.devices button{min-height:37px}}
+
+/* A cloth-bound exercise book with tabbed, ruled pages. */
+body{padding:clamp(14px,4vw,56px);}
+
+.book{--cover:#2c544a;--spine:#234339;--leaf:#fff9eb;width:min(990px,100%);border:0;border-left:12px solid var(--spine);border-radius:5px 15px 14px 5px;background:var(--cover);padding:0 10px 8px 0;box-shadow:2px 4px 0 #e4d3aa,3px 6px 0 #a89e82,4px 8px 0 #efdfb6,5px 12px 0 #224335,0 24px 58px #16170977}
+header{background:transparent;padding:11px 12px 10px 15px;border-bottom:1px dashed #c8d5b955;color:#fff8d9}
+header strong{font-weight:850;letter-spacing:.02em;color:#ffde79}header small{color:#f3efe0}header button{min-height:38px}
+#tutorial{background:var(--leaf);border-radius:2px 7px 6px 2px;overflow:hidden}
+.tabs{padding:12px 16px 0;gap:5px;background:#d8c9a9;border:0;align-items:end}
+.tabs button{color:#35433a;background:var(--tab);border:0;border-radius:5px 8px 0 0;min-height:41px;padding:8px clamp(9px,2vw,22px);box-shadow:1px -1px 1px #584a321c}
+.tabs button:nth-child(1){--tab:#e8d389}.tabs button:nth-child(2){--tab:#c4d6ad}.tabs button:nth-child(3){--tab:#afcdd2}.tabs button:nth-child(4){--tab:#ebbc9e}
+.tabs button[aria-current=true]{background:var(--leaf);color:#263e33;position:relative;font-weight:800}
+.tabs button[aria-current=true]::before{content:"";position:absolute;top:0;left:12px;right:12px;height:3px;background:var(--tab);border-radius:3px}
+.leaves{position:relative;isolation:isolate;overflow:hidden;perspective:1400px;touch-action:pan-y pinch-zoom}
+main{position:relative;background-color:var(--leaf);background-image:linear-gradient(90deg,#b3a48950,transparent 17px),linear-gradient(90deg,transparent 24px,#c8847d73 24px 25px,transparent 25px),repeating-linear-gradient(0deg,transparent 0 29px,#a6b1a526 29px 30px);padding:30px 32px 26px 43px;min-height:350px;grid-template-columns:minmax(0,1fr) minmax(160px,29%);gap:34px}
+.toolbar{margin-bottom:13px}h1{font-weight:750;color:#3d5448;font-size:18px}
+.row{border:0;padding:12px 0}.action{color:#212e28}.keys{gap:4px}kbd{background:#ffdf82;color:#302a1b;border-color:#a58740;border-bottom-color:#877039}
+.scene{position:relative;align-self:center;transform:rotate(2deg);background:#fffdf5;border:1px solid #ded5b9;padding:9px 9px 13px;box-shadow:2px 4px 3px #755e3b25}
+.scene::before{content:"";position:absolute;top:-9px;left:32%;width:37%;height:20px;background:#e4c77bc2;transform:rotate(-5deg);clip-path:polygon(2% 0,98% 0,100% 18%,98% 36%,100% 61%,97% 83%,100% 100%,0 100%,2% 76%,0 48%,2% 24%)}
+.art{border-radius:0}.scene figcaption{padding:0 3px;color:#49554a;font-size:13px}
+footer{padding:10px 18px 12px 30px;border-color:#d9cfb3;background:#fff9eb}.primary{background:#f9cf56;box-shadow:1px 2px #8d743e}
+#done{background:var(--leaf)}
+.turn-layer{position:absolute;inset:0;z-index:2;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden;will-change:transform;box-shadow:8px 0 22px #55432144}
+.turn-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 5%,#a9874d22 67%,#ffffff6e 92%,#a8947555);pointer-events:none}
+@media(max-width:680px){body{padding:10px 10px 18px}.book{border-left-width:5px;padding-right:4px}.tabs{padding:8px 6px 0;gap:3px;justify-content:start}.tabs button{flex:1;padding:6px 3px;min-height:41px}.toolbar{margin-bottom:6px}main{grid-template-columns:1fr;gap:13px;padding:17px 13px 16px 22px;min-height:0;background-image:linear-gradient(90deg,transparent 11px,#c8847d73 11px 12px,transparent 12px),repeating-linear-gradient(0deg,transparent 0 29px,#a6b1a526 29px 30px)}.row{padding:9px 0}.scene{display:flex;align-items:center;gap:10px;transform:rotate(-.6deg);padding:5px 8px 5px 5px}.scene::before{left:auto;right:10px;height:12px;width:42px;top:-7px}.art{width:74px;flex:none}.scene figcaption{margin:0}footer{padding:9px 12px 10px 20px}}
+#title:focus{outline:none}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header strong{font-size:17px}
+header small,header button,#counter{font-size:15px}
+.tabs button,.devices button,.btn{font-size:16px}
+#title{font-size:21px}
+.action{font-size:clamp(22px,2.3vw,27px)}
+kbd{font-family:inherit;font-size:19px}
+.detail,.scene figcaption{font-size:16px}
+@media(max-width:680px){
+  header strong{font-size:16px}
+  header small,header button,#counter{font-size:14px}
+  .tabs button,.devices button,.btn{font-size:15px}
+  #title{font-size:19px}
+  .action{font-size:22px}
+  kbd{font-size:17px}
+  .detail,.scene figcaption{font-size:15px}
+}
+</style>
+<article class="book"><header><div><strong>妈，我在写作业！</strong><small>偷看指南</small></div><button id="skip">跳过教程</button></header><div id="tutorial"><nav class="tabs" aria-label="教程章节"></nav><div class="leaves"><main><section><div class="toolbar"><h1 id="title" tabindex="-1"></h1><div class="devices" role="group" aria-label="操作设备"><button id="pc">键鼠</button><button id="touch">触屏</button></div></div><div id="rows"></div></section><figure class="scene"><div class="art" role="img"></div><figcaption></figcaption></figure></main></div><footer><span id="counter"></span><div class="actions"><button id="back" class="btn">上一页</button><button id="next" class="btn primary"></button></div></footer></div></article>
+<script>
+const pages=[
+  {
+    "tab": "移动",
+    "title": "移动与视角",
+    "desc": "蹲在沙发或隔断后，可以挡住妈妈的视线。",
+    "pc": [
+      [
+        [
+          "W",
+          "A",
+          "S",
+          "D"
+        ],
+        "移动",
+        "也可以用方向键 ↑ ↓ ← →"
+      ],
+      [
+        [
+          "鼠标拖动"
+        ],
+        "转动视角",
+        "按住鼠标，向想看的方向拖动"
+      ],
+      [
+        [
+          "C"
+        ],
+        "蹲下 / 起身",
+        "蹲着走更慢"
+      ]
+    ],
+    "touch": [
+      [
+        [
+          "左半屏"
+        ],
+        "移动",
+        "按住并拖动摇杆"
+      ],
+      [
+        [
+          "右半屏"
+        ],
+        "转动视角",
+        "按住并向左右拖动"
+      ],
+      [
+        [
+          "蹲下键"
+        ],
+        "蹲下 / 起身",
+        "点一次蹲下，再点一次起身"
+      ]
+    ]
+  },
+  {
+    "tab": "互动",
+    "title": "物品互动",
+    "desc": "手里只能拿一样东西。递钱包前，先放下遥控器。",
+    "pc": [
+      [
+        [
+          "E"
+        ],
+        "执行第一个动作",
+        "靠近物品后，看屏幕下方的动作名称"
+      ],
+      [
+        [
+          "F"
+        ],
+        "执行第二个动作",
+        "有第二项时可用"
+      ],
+      [
+        [
+          "G"
+        ],
+        "执行第三个动作",
+        "也可以直接点击下方的动作按钮"
+      ]
+    ],
+    "touch": [
+      [
+        [
+          "靠近物品"
+        ],
+        "查看可用动作",
+        "动作按钮会出现在屏幕下方"
+      ],
+      [
+        [
+          "点动作按钮"
+        ],
+        "拿取、放下或递出",
+        "选择屏幕上显示的具体动作"
+      ]
+    ]
+  },
+  {
+    "tab": "遥控器",
+    "title": "遥控器操作",
+    "desc": "拿起遥控器才能换台、调音量。离电视太远会看不清画面。",
+    "pc": [
+      [
+        [
+          "R"
+        ],
+        "打开 / 关闭电视"
+      ],
+      [
+        [
+          "T"
+        ],
+        "换台"
+      ],
+      [
+        [
+          "V"
+        ],
+        "切换音量",
+        "正常 → 小声 → 静音"
+      ]
+    ],
+    "touch": [
+      [
+        [
+          "点电源"
+        ],
+        "打开 / 关闭电视"
+      ],
+      [
+        [
+          "点换台"
+        ],
+        "切换频道"
+      ],
+      [
+        [
+          "点音量"
+        ],
+        "切换音量",
+        "正常 → 小声 → 静音"
+      ]
+    ]
+  },
+  {
+    "tab": "清单与盘问",
+    "title": "查看任务与回答",
+    "desc": "听到钥匙“叮、叮”两声，妈妈回来了。她会问三个问题。",
+    "pc": [
+      [
+        [
+          "Tab"
+        ],
+        "打开 / 收起任务清单",
+        "查看清单时，游戏时间照常走"
+      ],
+      [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        "选择对应答案",
+        "有倒计时的问题，要在时间结束前作答"
+      ]
+    ],
+    "touch": [
+      [
+        [
+          "点清单"
+        ],
+        "打开 / 收起任务清单",
+        "查看清单时，游戏时间照常走"
+      ],
+      [
+        [
+          "点选项"
+        ],
+        "选择答案",
+        "有倒计时的问题，要在时间结束前作答"
+      ]
+    ]
+  }
+];
+const $=s=>document.querySelector(s);let i=0,mode=matchMedia('(pointer:coarse)').matches?'touch':'pc';
+pages.forEach((p,n)=>{const b=document.createElement('button');b.textContent=p.tab;b.onclick=()=>go(n);$('.tabs').appendChild(b)});
+function draw(){
+  const page=pages[i];
+  document.querySelectorAll('.tabs button').forEach((button,index)=>button.setAttribute('aria-current',String(index===i)));
+  $('#title').textContent=page.title;
+  window.frameElement?.dispatchEvent(new CustomEvent('guide-page',{detail:i}));
+  $('.scene figcaption').textContent=page.desc;
+  $('.art').style.backgroundPosition=['0% 0%','100% 0%','0% 100%','100% 100%'][i];
+  $('.art').setAttribute('aria-label',['小孩躲在沙发后','妈妈伸手要钱包','遥控器对准电视','妈妈来到书桌旁'][i]);
+  const rows=$('#rows');
+  rows.replaceChildren();
+  for(const [keys,action,detail] of page[mode]){
+    const row=document.createElement('div');
+    row.className='row';
+    const controls=document.createElement('div');
+    controls.className='keys';
+    for(const key of keys){
+      const cap=document.createElement('kbd');
+      cap.textContent=key;
+      controls.appendChild(cap);
+    }
+    const copy=document.createElement('div');
+    const label=document.createElement('strong');
+    label.className='action';
+    label.textContent=action;
+    copy.appendChild(label);
+    if(detail){
+      const note=document.createElement('span');
+      note.className='detail';
+      note.textContent=detail;
+      copy.appendChild(note);
+    }
+    row.append(controls,copy);
+    rows.appendChild(row);
+  }
+  $('#pc').setAttribute('aria-pressed',String(mode==='pc'));
+  $('#touch').setAttribute('aria-pressed',String(mode==='touch'));
+  $('#counter').textContent=(i+1)+' / 4';
+  $('#back').hidden=i===0;
+  $('#next').textContent=i===3?'收起指南':'下一页 →';
+}
+const leaves=$('.leaves');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let turn=null;
+function stopTurn(){
+  if(turn) turn.cancel();
+  turn=null;
+  leaves.querySelectorAll('.turn-layer,.previous-underlay').forEach(el=>el.remove());
+  leaves.style.minHeight='';
+}
+function copyLeaf(){
+  const clone=leaves.querySelector('main').cloneNode(true);
+  clone.classList.add('turn-layer');
+  clone.inert=true;
+  clone.setAttribute('aria-hidden','true');
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  return clone;
+}
+function go(n){
+  const target=Math.max(0,Math.min(pages.length-1,n));
+  stopTurn();
+  if(target===i){$('#title').focus({preventScroll:true});return}
+  const forward=target>i;
+  const animate=!reduced.matches;
+  const oldHeight=leaves.offsetHeight;
+  const oldPage=animate?copyLeaf():null;
+  i=target;
+  draw();
+  $('#title').focus({preventScroll:true});
+  if(!animate)return;
+  const newHeight=leaves.offsetHeight;
+  leaves.style.minHeight=Math.max(oldHeight,newHeight)+'px';
+  if(!forward){
+    oldPage.classList.remove('turn-layer');
+    oldPage.classList.add('previous-underlay');
+    Object.assign(oldPage.style,{position:'absolute',inset:'0',pointerEvents:'none'});
+    leaves.append(oldPage);
+  }
+  const sheet=forward?oldPage:copyLeaf();
+  leaves.append(sheet);
+  const flat={transform:'rotateY(0deg)',filter:'brightness(1)'};
+  const raised={transform:'rotateY(-36deg) skewY(-1deg)',filter:'brightness(.96)',offset:forward?.42:.58};
+  const folded={transform:'rotateY(-94deg) skewY(-2deg)',filter:'brightness(.84)'};
+  turn=sheet.animate(forward?[flat,raised,folded]:[folded,raised,flat],{duration:470,easing:'cubic-bezier(.32,.02,.21,1)',fill:'both'});
+  const current=turn;
+  function clear(){sheet.remove();oldPage.remove();if(turn===current){turn=null;leaves.style.minHeight=''}}
+  current.onfinish=clear;
+  current.oncancel=clear;
+}
+let start=null;
+leaves.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&!e.target.closest('button'))start={x:e.clientX,y:e.clientY,id:e.pointerId};
+});
+leaves.addEventListener('pointercancel',()=>{start=null});
+leaves.addEventListener('pointerup',e=>{
+  if(!start||e.pointerId!==start.id)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  start=null;
+  if(Math.abs(dx)>52&&Math.abs(dx)>1.6*Math.abs(dy))go(i+(dx<0?1:-1));
+});
+function end(){stopTurn(); window.frameElement?.dispatchEvent(new Event('guide-close'));}
+$('#pc').onclick=()=>{mode='pc';draw()};$('#touch').onclick=()=>{mode='touch';draw()};$('#back').onclick=()=>go(i-1);$('#next').onclick=()=>i<3?go(i+1):end();$('#skip').onclick=end;
+addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(i+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Escape'){e.preventDefault();end()}else if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();$('#next').click()}});draw();
+</script></html>

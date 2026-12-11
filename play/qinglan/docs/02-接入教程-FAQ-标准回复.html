@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>青岚 · 接入教程、常见问题与标准回复</title><link rel="stylesheet" href="doc.css"></head><body>
+
+<div class="cover"><div class="brand"><span class="logo"><i data-i="logo" data-s="20"></i></span>QINGLAN · 青岚</div>
+<h1>接入教程 · 常见问题 · 标准回复</h1><div class="sub">第一、二部分面向用户；第三部分为客服内部规范</div>
+<div class="meta">文档版本 v3.4 · 2026-12 · 接口地址 https://api.qinglan-ai.com</div>
+<svg class="ridge" viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 60 L0 38 L120 18 L210 34 L330 8 L450 30 L560 14 L680 34 L800 22 L800 60Z" fill="rgba(20,184,166,.25)"/><path d="M0 60 L0 48 L150 32 L260 46 L400 26 L520 44 L650 30 L800 44 L800 60Z" fill="rgba(59,130,246,.3)"/></svg></div>
+
+<h2><span class="num">PART 1</span>五步接入教程</h2>
+<div class="grid g3">
+<div class="card"><div class="hd"><i data-i="key" data-tone="teal" data-s="16"></i>API Key</div><span class="muted">密钥：工具调用服务的身份凭证</span></div>
+<div class="card"><div class="hd"><i data-i="route" data-tone="blue" data-s="16"></i>Base URL</div><span class="muted">接口地址：<code>https://api.qinglan-ai.com</code></span></div>
+<div class="card"><div class="hd"><i data-i="cpu" data-tone="indigo" data-s="16"></i>模型名称</div><span class="muted">例如 <code>gpt-6.2-astra</code>，需与目录一致</span></div></div>
+
+<table><tr><th style="width:16%">步骤</th><th style="width:42%">操作</th><th>注意事项</th></tr>
+<tr><td><i data-i="user" data-s="14"></i> <b>01 注册登录</b></td><td>访问官网 → 免费注册 → 填写邮箱并获取验证码 → 设置密码 → 进入控制台。首次访问将自动开启新手引导，按页面高亮提示逐步操作即可</td><td>未收到验证邮件请检查垃圾邮件箱；请记录注册所用邮箱。</td></tr>
+<tr><td><i data-i="ticket" data-s="14"></i> <b>02 兑换额度</b></td><td>进入“兑换码”页 → 输入兑换码 → 兑换。成功后右上角显示余额</td><td>兑换码以 <code>QL-</code> 开头，每个兑换码仅可使用一次。</td></tr>
+<tr><td><i data-i="key" data-s="14"></i> <b>03 创建密钥</b></td><td>进入“API 密钥”页 → 创建密钥 → 命名 → 选择分组 → 复制保存</td><td>Claude Code 选择“Claude”分组；Antigravity / Gemini CLI 选择“Gemini · 反重力”分组。密钥请勿外泄。</td></tr>
+<tr><td><i data-i="plug" data-s="14"></i> <b>04 配置工具</b></td><td>进入“接入助手” → 选择工具 → 选择密钥与模型 → 复制配置</td><td>是否添加 <code>/v1</code> 因工具而异，使用接入助手生成的配置可避免错误。</td></tr>
+<tr><td><i data-i="play" data-s="14"></i> <b>05 开始使用</b></td><td>执行“连通性测试”，5 项全部通过后重启工具</td><td>如工具返回错误，请使用“帮助与错误诊断”。</td></tr></table>
+
+<h3><i data-i="monitor" data-s="16"></i>工具配置速查</h3>
+<table><tr><th>工具</th><th>配置位置</th><th>接口地址</th><th>建议分组</th></tr>
+<tr><td>Claude Code</td><td>环境变量</td><td>不含 /v1</td><td>Claude</td></tr>
+<tr><td>Codex CLI</td><td><code>~/.codex/config.toml</code></td><td>含 /v1</td><td>Codex 编程</td></tr>
+<tr><td>Gemini CLI</td><td>环境变量</td><td>不含 /v1</td><td>Gemini · 反重力</td></tr>
+<tr><td>Antigravity 反重力</td><td>Settings → Models → Custom Provider</td><td>含 /v1</td><td>Gemini · 反重力</td></tr>
+<tr><td>VSCode · Cline / Continue</td><td>插件设置 → OpenAI Compatible</td><td>含 /v1</td><td>任意</td></tr>
+<tr><td>Cherry Studio</td><td>设置 → 模型服务 → OpenAI</td><td>不含 /v1（自动补全）</td><td>任意</td></tr>
+<tr><td>OpenClaw 小龙虾</td><td>模型配置 → OpenAI 兼容</td><td>含 /v1</td><td>任意</td></tr>
+<tr><td>Python SDK</td><td>代码</td><td>含 /v1</td><td>任意</td></tr></table>
+<div class="grid g2">
+<div><b style="font-size:9.6pt">Claude Code · Windows PowerShell</b><pre>$env:ANTHROPIC_BASE_URL="https://api.qinglan-ai.com"
+$env:ANTHROPIC_AUTH_TOKEN="sk-ql-您的密钥"
+$env:ANTHROPIC_MODEL="claude-sonnet-5-5"
+claude</pre></div>
+<div><b style="font-size:9.6pt">Python SDK</b><pre>from openai import OpenAI
+client = OpenAI(base_url="https://api.qinglan-ai.com/v1",
+                api_key="sk-ql-您的密钥")
+r = client.chat.completions.create(model="gpt-6.2-astra",
+      messages=[{"role": "user", "content": "你好"}])
+print(r.choices[0].message.content)</pre></div></div>
+
+<h3><i data-i="stethoscope" data-s="16"></i>错误代码速查</h3>
+<table><tr><th style="width:10%">代码</th><th style="width:26%">含义</th><th>处理方式</th></tr>
+<tr><td><span class="tag r">401</span></td><td>鉴权失败：密钥无效</td><td>重新复制密钥，检查首尾空格；确认密钥状态为“活跃”</td></tr>
+<tr><td><span class="tag r">402</span></td><td>账户额度不足</td><td>兑换新的额度</td></tr>
+<tr><td><span class="tag r">403</span></td><td>无权访问该模型</td><td>将密钥切换至包含该模型的分组，或更换模型</td></tr>
+<tr><td><span class="tag r">404</span></td><td>接口地址或模型名称错误</td><td>检查 /v1 路径；复制模型名称，避免手动输入</td></tr>
+<tr><td><span class="tag y">429</span></td><td>并发数超出上限</td><td>减少同时运行的任务；长期并行可升级并发</td></tr>
+<tr><td><span class="tag y">5xx</span></td><td>上游服务暂时不可用</td><td>1–2 分钟后重试并关注公告；持续出现请提交工单</td></tr></table>
+
+<h2 class="pb"><span class="num">PART 2</span>常见问题</h2>
+<div class="grid g2">
+<div class="card"><div class="hd"><i data-i="start" data-tone="teal" data-s="16"></i>入门</div>
+<p><b>平台提供什么服务？</b><br><span class="muted">统一的大模型 API 接入服务，供 Claude Code、Codex、Antigravity、VSCode 插件等工具调用，而非网页聊天产品。</span></p>
+<p><b>没有编程基础可以使用吗？</b><br><span class="muted">可以。接入助手会根据所选工具生成完整配置，复制粘贴即可完成。</span></p>
+<p><b>支持哪些工具？</b><br><span class="muted">兼容 OpenAI、Anthropic、Gemini 接口规范的主流工具，接入助手已内置 8 款工具模板。</span></p>
+<p><b>是否需要特殊网络环境？</b><br><span class="muted">不需要，国内可直接访问。</span></p></div>
+<div class="card"><div class="hd"><i data-i="settings" data-tone="blue" data-s="16"></i>配置</div>
+<p><b>接口地址是否需要添加 /v1？</b><br><span class="muted">OpenAI 兼容工具需要；Claude Code、Gemini CLI、Cherry Studio 不需要。建议使用接入助手生成。</span></p>
+<p><b>如何选择模型？</b><br><span class="muted">综合任务选 gpt-6.2-astra；编程选 gpt-6.2-codex 或 claude-sonnet-5-5；控制成本选 gpt-6.1-terra。也可使用模型选择向导。</span></p>
+<p><b>什么是并发？</b><br><span class="muted">同一时间可同时处理的请求数，默认 5，可永久升级至 10 或 20。</span></p>
+<p><b>一个密钥可以用于多个工具吗？</b><br><span class="muted">可以，但建议每个工具使用独立密钥，便于排查与单独停用。</span></p></div>
+<div class="card"><div class="hd"><i data-i="coins" data-tone="amber" data-s="16"></i>计费</div>
+<p><b>“刀”代表什么？</b><br><span class="muted">美元额度单位。1 刀约等于 100 万 Token，约可支持数百次常规对话。</span></p>
+<p><b>“1天每天30刀”如何理解？</b><br><span class="muted">有效期 1 天，当日可用上限 30 刀，适合首次体验。</span></p>
+<p><b>不同分组价格是否相同？</b><br><span class="muted">按分组倍率计费：GPT、Codex、Gemini 为 1.0x，Grok 为 1.2x，Claude 为 1.5x。</span></p>
+<p><b>是否支持退款？</b><br><span class="muted">虚拟商品兑换后不支持退款，建议先购买体验规格。</span></p></div>
+<div class="card"><div class="hd"><i data-i="alert" data-tone="rose" data-s="16"></i>故障</div>
+<p><b>兑换码提示无效？</b><br><span class="muted">请确认兑换码完整且未使用；如仍无法兑换，请提供订单号联系客服核实。</span></p>
+<p><b>响应速度较慢？</b><br><span class="muted">长上下文任务耗时较长；对速度要求高时可选用 terra、haiku、flash、fast 等轻量模型。</span></p>
+<p><b>密钥泄露如何处理？</b><br><span class="muted">立即在“API 密钥”页删除并重新创建，原密钥将即时失效。</span></p>
+<p><b>如何联系客服？</b><br><span class="muted">请提供订单号、使用的工具及错误截图，工作时间平均首次响应约 6 分钟。</span></p></div></div>
+
+<h2 class="pb"><span class="num">PART 3</span>客服标准回复</h2>
+<div class="callout amber"><i data-i="chat" data-tone="amber"></i><div><b class="t">回复原则</b>　① 先确认问题，再给出方案；② 每次只引导用户完成一个操作；③ 使用“密钥、接口地址、模型名称”等规范术语并配以简要解释；④ 不作绝对化承诺，不提及敏感平台名称。</div></div>
+<table><tr><th style="width:17%">场景</th><th>标准回复</th></tr>
+<tr><td><span class="tag">售前</span>产品介绍</td><td>您好，这是面向 AI 编程工具、IDE 插件和 Agent 的大模型接口服务。获得密钥后，将密钥、接口地址与模型名称填入工具即可使用，平台提供图文教程与售后支持。</td></tr>
+<tr><td><span class="tag">售前</span>价格咨询</td><td>感谢关注。我们不以最低价为目标，重点保障稳定性、完整模型能力与国内直连体验，服务已稳定运行 10 个月以上。建议先购买 5.8 元体验规格评估效果。</td></tr>
+<tr><td><span class="tag">售前</span>配置顾虑</td><td>配置过程只需复制粘贴：登录、兑换、创建密钥，然后在“接入助手”选择工具并复制配置。如遇问题，请截图告知当前步骤，我们将协助完成。</td></tr>
+<tr><td><span class="tag">售前</span>规格选择</td><td>首次使用建议 5.8 元体验规格；日常编程多数用户选择 200 刀（48 元）；高频 Agent 场景建议 500 刀（98 元），单价最低。</td></tr>
+<tr><td><span class="tag">售前</span>稳定性</td><td>平台已持续稳定运行 10 个月以上，上游采用多线路调度，如有维护将提前发布公告。</td></tr>
+<tr><td><span class="tag g">售中</span>发货确认</td><td>兑换码已自动发送。请注册平台账号后在“兑换码”页完成兑换，并按《接入教程》继续操作，如有疑问请随时联系。</td></tr>
+<tr><td><span class="tag y">售后</span>兑换失败</td><td>请确认兑换码是否完整（以 QL- 开头），每个兑换码仅可使用一次。如仍无法兑换，请提供订单号，我们将立即核实。</td></tr>
+<tr><td><span class="tag y">售后</span>401 错误</td><td>该错误表示密钥无效。请在“API 密钥”页重新复制密钥并粘贴至工具，注意首尾不要带有空格。</td></tr>
+<tr><td><span class="tag y">售后</span>403 错误</td><td>该错误表示当前密钥所在分组不包含所请求的模型。请在“API 密钥”页切换至对应分组，例如 Claude Code 请使用“Claude”分组。</td></tr>
+<tr><td><span class="tag y">售后</span>404 错误</td><td>该错误通常由接口地址的 /v1 路径引起。请在“接入助手”中选择您使用的工具，重新复制生成的接口地址。</td></tr>
+<tr><td><span class="tag y">售后</span>429 错误</td><td>该提示表示同时运行的任务超过并发上限（默认 5）。关闭部分工具窗口即可恢复；如需长期并行，可永久升级并发至 10 或 20。</td></tr>
+<tr><td><span class="tag r">异常</span>上游故障</td><td>非常抱歉，目前上游线路出现临时波动，技术团队正在处理，预计 X 分钟内恢复，恢复后将第一时间通知。期间可临时切换至 XX 模型。</td></tr>
+<tr><td><span class="tag r">异常</span>退款诉求</td><td>理解您的情况。按平台规则，虚拟商品兑换后不支持退款。请问您在哪一步遇到了问题？我们先协助完成接入；如确属服务原因，我们将向负责人申请补偿。</td></tr></table>
+
+<h3><i data-i="route" data-s="16"></i>问题升级规则</h3>
+<table><tr><th>触发条件</th><th>处理方式</th></tr>
+<tr><td>10 分钟内 ≥ 3 位用户反馈同类错误</td><td>立即转技术处理，按批量故障发布公告</td></tr>
+<tr><td>按标准流程排查 2 轮仍未解决</td><td>转技术处理，附问题反馈模板</td></tr>
+<tr><td>同类问题一周内出现 ≥ 5 次</td><td>记入问题归类表，在周会中提出改进建议</td></tr></table>
+<pre>【问题反馈模板】
+用户：订单号 / 注册邮箱            工具：Claude Code / Codex / Antigravity …
+现象：错误原文（附截图）            时间：yyyy-mm-dd hh:mm
+已排查：密钥 ✓  余额 ✓  /v1 ✓  模型名称 ✓  分组 ✓  并发 ✓
+影响范围：单个用户 / 多个用户（N 人）    建议优先级：高 / 中 / 低</pre>
+<div class="foot"><span>青岚 · 接入教程与常见问题 v3.4</span><span>api.qinglan-ai.com</span></div>
+<script src="../js/icons.js"></script>
+</body></html>

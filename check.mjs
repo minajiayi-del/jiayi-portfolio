@@ -9,20 +9,18 @@ const html = read('index.html');
 new vm.Script(read('app.js'),{filename:'app.js'});
 const context = {window:{}};vm.createContext(context);vm.runInContext(read('content.js'),context);
 const data = context.window.PORTFOLIO;
-assert.ok(data.projects.length>0);assert.ok(data.stamps.length>0);
+assert.ok(data.projects.length>0 && data.education.length>0);
 const ids = data.projects.map(p=>p.id);
 assert.equal(new Set(ids).size,ids.length,'项目 ID 重复');
 const files = new Set([...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(v=>!v.includes(':')).map(v=>v.split(/[?#]/)[0]));
+files.add(data.about.photo);
 for(const p of data.projects){
-  assert.ok(p.sections.length>=3,`${p.id} 缺少项目过程`);
-  assert.ok(p.metrics.length===3,`${p.id} 缺少指标`);
-  assert.ok(['ai','growth'].includes(p.category));
-  files.add(p.cover);p.gallery?.forEach(v=>files.add(v));
+  assert.ok(data.groups.some(g=>g.id===p.group),`${p.id} 分组不存在`);
+  assert.ok(p.workflow.length>=3,`${p.id} 工作流少于 3 步`);
+  p.workflow.forEach(s=>{assert.ok(s.name&&s.text&&s.images.length,`${p.id} 工作流不完整`);s.images.forEach(v=>files.add(typeof v==="string"?v:v.src));});
+  (p.links||[]).filter(l=>!/^https?:/.test(l.href)).forEach(l=>files.add(l.href));
 }
-data.photos.forEach(p=>files.add(p.image));
-for(const stamp of data.stamps) for(const item of stamp.items) if(item.project) assert.ok(ids.includes(item.project),`经历指向不存在的项目：${item.project}`);
 for(const file of files) assert.ok(fs.existsSync(path.join(root,file)),`缺少文件：${file}`);
 for(const anchor of [...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])) assert.ok(html.includes(`id="${anchor}"`),`缺少锚点：${anchor}`);
-assert.ok(html.includes('aria-labelledby="dialog-title"'));
 assert.ok(read('styles.css').includes('prefers-reduced-motion'));
-console.log(`检查通过：${data.projects.length} 个项目、${data.stamps.length} 张经历卡、${data.photos.length} 张照片、${files.size} 个素材与链接。`);
+console.log(`检查通过：${data.projects.length} 个项目、${data.education.length} 段教育、${files.size} 个素材与链接。`);

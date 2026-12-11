@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>青岚 · 产品手册</title><link rel="stylesheet" href="doc.css"></head><body>
+
+<div class="cover"><div class="brand"><span class="logo"><i data-i="logo" data-s="20"></i></span>QINGLAN · 青岚</div>
+<h1>产品手册</h1><div class="sub">面向销售、客服与产品团队的标准化业务说明</div>
+<div class="meta">文档版本 v3.4 · 2026-12 · 适用平台版本 v3.4.2 · 内部资料</div>
+<svg class="ridge" viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 60 L0 38 L120 18 L210 34 L330 8 L450 30 L560 14 L680 34 L800 22 L800 60Z" fill="rgba(20,184,166,.25)"/><path d="M0 60 L0 48 L150 32 L260 46 L400 26 L520 44 L650 30 L800 44 L800 60Z" fill="rgba(59,130,246,.3)"/></svg></div>
+
+<div class="callout teal"><i data-i="bulb" data-tone="teal"></i><div><b class="t">核心要点</b>
+<ol style="margin-top:4px"><li>本平台提供<b>面向开发工具的大模型 API 接入服务</b>，而非网页聊天会员。</li>
+<li>用户购买后获得<b>兑换码</b>，兑换为账户额度后自行创建 <b>API 密钥</b>。</li>
+<li>工具配置仅涉及三项：<b>API Key、Base URL、模型名称</b>。</li>
+<li>核心价值为<b>稳定可用、完整模型能力、国内直连、完善的教程与售后</b>，而非最低价格。</li>
+<li>规格与价格以<b>当前商品页</b>为准；面向新用户应先讲流程，后讲参数。</li></ol></div></div>
+
+<h2><span class="num">01</span>产品定位与服务架构</h2>
+<div class="arch">
+<div class="node"><i data-i="monitor" data-tone="teal" data-s="20"></i><b>开发工具</b><small>Claude Code / Codex / Antigravity / IDE</small></div><span class="arrow"><i data-i="arrow" data-s="24"></i></span>
+<div class="node"><i data-i="logo" data-tone="blue" data-s="20"></i><b>青岚网关</b><small>账号 · 额度 · 鉴权 · 调度 · 计费</small></div><span class="arrow"><i data-i="arrow" data-s="24"></i></span>
+<div class="node"><i data-i="brain" data-tone="indigo" data-s="20"></i><b>上游模型</b><small>GPT / Claude / Gemini / Grok</small></div></div>
+<p>平台将各家模型在网络环境、支付方式与接口规范上的差异统一收敛，用户通过<b>一个接口地址、一个密钥</b>即可调用全部已开通模型。</p>
+<div class="grid g2">
+<div class="card"><div class="hd"><i data-i="checkCircle" data-tone="green" data-s="16"></i>目标用户</div><ul><li>在 IDE、命令行或 Agent 工具中调用模型的开发者</li><li>需要编写、修改代码或运行自动化脚本的用户</li><li>希望将 AI 能力集成至自有业务系统的团队</li><li>需要通过统一接口切换多个模型的用户</li></ul></div>
+<div class="card"><div class="hd"><i data-i="xCircle" data-tone="rose" data-s="16"></i>非目标用户</div><ul><li>仅需网页对话、不使用任何工具的用户</li><li>不接受虚拟商品售后规则的用户</li></ul><p class="muted" style="font-size:9.5pt">对非目标用户应如实说明服务形态，避免后续售后纠纷。</p></div></div>
+
+<h2><span class="num">02</span>用户顾虑与价值主张</h2>
+<table><tr><th style="width:18%">用户顾虑</th><th style="width:26%">对应价值</th><th>标准表述</th></tr>
+<tr><td>配置复杂</td><td>接入助手 · 图文教程 · 售后支持</td><td>配置仅需填写三项信息，接入助手会根据工具自动生成，遇到问题可随时联系客服。</td></tr>
+<tr><td>网络与支付不便</td><td>国内直连</td><td>无需额外网络环境，国内可直接访问，响应速度接近官方。</td></tr>
+<tr><td>服务稳定性</td><td>稳定运行 10 个月以上 · 多线路调度</td><td>平台已持续稳定运行 10 个月以上，上游多线路自动调度，维护将提前公告。</td></tr>
+<tr><td>能力是否完整</td><td>完整模型能力</td><td>不以最低价为目标，提供未经裁剪的完整模型能力。</td></tr>
+<tr><td>交付时效</td><td>24 小时自动发货</td><td>下单后系统自动发放兑换码，全天候可用。</td></tr>
+<tr><td>大型任务</td><td>1M 上下文 · fast 模式</td><td>支持一次处理更长的内容；fast 模式响应更快，部分模型单价相应提高。</td></tr>
+<tr><td>性价比</td><td>1 刀 ≈ 100 万 Token</td><td>常规对话与编程任务均可支撑较大用量，可先通过体验规格评估。</td></tr></table>
+
+<h2><span class="num">03</span>商品规格</h2>
+<table><tr><th>规格</th><th>价格</th><th>适用场景</th><th>推荐建议</th></tr>
+<tr><td><i data-i="gift" data-s="14"></i> 1天·每天30刀</td><td>¥5.8</td><td>首次使用、验证流程</td><td>首次购买推荐，跑通流程后再选择大额度</td></tr>
+<tr><td><i data-i="coins" data-s="14"></i> 100刀·无限期</td><td>¥28</td><td>轻度使用</td><td>无有效期限制，按需消耗</td></tr>
+<tr><td><i data-i="coins" data-s="14"></i> 200刀·无限期</td><td>¥48</td><td>日常编程</td><td>销量最高的规格</td></tr>
+<tr><td><i data-i="coins" data-s="14"></i> 500刀·无限期</td><td>¥98</td><td>高频 Agent 场景</td><td>单价最低，适合长期高频使用</td></tr>
+<tr><td><i data-i="gauge" data-s="14"></i> 并发提升至 10</td><td>¥38</td><td>多工具并行</td><td rowspan="2">默认并发为 5；频繁出现 429 错误或需多工具并行时推荐</td></tr>
+<tr><td><i data-i="gauge" data-s="14"></i> 并发提升至 20</td><td>¥88</td><td>高强度并行任务</td></tr></table>
+<div class="callout amber"><i data-i="info" data-tone="amber"></i><div><b class="t">口径说明</b>　“刀”指美元额度；“1天每天30刀”指有效期 1 天、当日可用上限 30 刀。历史规格（如 7天30刀/天）仅供内部参考，对外一律以当前商品页为准。</div></div>
+
+<h2 class="pb"><span class="num">04</span>模型分组与推荐</h2>
+<table><tr><th style="width:17%">分组</th><th style="width:9%">倍率</th><th style="width:38%">包含模型</th><th>适用场景</th></tr>
+<tr><td><i data-i="layers" data-s="14"></i> GPT 通用</td><td>1.0x</td><td><code>gpt-6.2-astra</code> <code>gpt-6.2-sol</code> <code>gpt-6.1-terra</code></td><td>默认分组，综合任务</td></tr>
+<tr><td><i data-i="layers" data-s="14"></i> Codex 编程</td><td>1.0x</td><td><code>gpt-6.2-codex</code> <code>gpt-6.1-codex-mini</code></td><td>Codex CLI、IDE 编程</td></tr>
+<tr><td><i data-i="layers" data-s="14"></i> Claude</td><td>1.5x</td><td><code>claude-opus-5-5</code> <code>claude-sonnet-5-5</code> <code>claude-haiku-5-5</code></td><td>Claude Code、复杂代码与长链路推理</td></tr>
+<tr><td><i data-i="layers" data-s="14"></i> Gemini · 反重力</td><td>1.0x</td><td><code>gemini-3-pro</code> <code>gemini-3-flash</code></td><td>Antigravity、Gemini CLI、多模态与长文档</td></tr>
+<tr><td><i data-i="layers" data-s="14"></i> Grok</td><td>1.2x</td><td><code>grok-4.20</code> <code>grok-4.20-thinking</code> <code>grok-4.1-fast</code></td><td>实时信息、深度推理、低延迟</td></tr></table>
+<h3><i data-i="compass" data-s="16"></i>场景推荐</h3>
+<table><tr><th>用户诉求</th><th>首选</th><th>备选</th><th>推荐理由</th></tr>
+<tr><td>综合效果优先</td><td><code>gpt-6.2-astra</code></td><td><code>claude-opus-5-5</code></td><td>旗舰档，适合复杂任务与 Agent 主力</td></tr>
+<tr><td>编程开发</td><td><code>gpt-6.2-codex</code></td><td><code>claude-sonnet-5-5</code></td><td>针对工程任务优化，擅长多文件修改</td></tr>
+<tr><td>使用 Claude Code</td><td><code>claude-sonnet-5-5</code></td><td><code>claude-opus-5-5</code></td><td>需使用 Claude 分组密钥</td></tr>
+<tr><td>使用 Antigravity</td><td><code>gemini-3-pro</code></td><td><code>gemini-3-flash</code></td><td>需使用 Gemini · 反重力分组密钥</td></tr>
+<tr><td>控制成本</td><td><code>gpt-6.1-terra</code></td><td><code>claude-haiku-5-5</code></td><td>轻量档，响应快、单价低</td></tr>
+<tr><td>长文档 / 大型仓库</td><td><code>gemini-3-pro</code></td><td><code>gpt-6.2-astra</code></td><td>支持 1M 上下文</td></tr>
+<tr><td>低延迟</td><td><code>grok-4.1-fast</code></td><td><code>gemini-3-flash</code></td><td>首字延迟最低</td></tr></table>
+<div class="grid g4" style="font-size:9.4pt">
+<div class="card"><b>旗舰档</b><br><span class="muted">astra / opus / pro</span></div><div class="card"><b>均衡档</b><br><span class="muted">sol / sonnet</span></div><div class="card"><b>轻量档</b><br><span class="muted">terra / haiku / flash / mini</span></div><div class="card"><b>专项</b><br><span class="muted">codex 编程 · thinking 推理 · fast 低延迟</span></div></div>
+
+<h2><span class="num">05</span>交付流程</h2>
+<div class="grid g5">
+<div class="step"><i data-i="user" data-tone="teal" data-s="18"></i><div class="n">STEP 01</div><b>注册登录</b><small>下单后自动发放兑换码，用户注册平台账号</small></div>
+<div class="step"><i data-i="ticket" data-tone="teal" data-s="18"></i><div class="n">STEP 02</div><b>兑换额度</b><small>在“兑换码”页输入兑换码</small></div>
+<div class="step"><i data-i="key" data-tone="teal" data-s="18"></i><div class="n">STEP 03</div><b>创建密钥</b><small>选择与工具匹配的分组</small></div>
+<div class="step"><i data-i="plug" data-tone="teal" data-s="18"></i><div class="n">STEP 04</div><b>配置工具</b><small>接入助手生成并复制配置</small></div>
+<div class="step"><i data-i="play" data-tone="teal" data-s="18"></i><div class="n">STEP 05</div><b>开始使用</b><small>连通性测试通过后重启工具</small></div></div>
+<div class="callout teal"><i data-i="compass" data-tone="teal"></i><div><b class="t">产品内引导（v3.0 起）</b>　新用户首次访问官网即自动开启任务式引导：从“免费注册”开始，依次带领用户完成邮箱验证、兑换、创建密钥、选择工具、复制配置与连通性测试。引导会跨页面跳转，并以用户的实际操作结果判断是否进入下一步；中途离开可一键返回，刷新后从当前进度继续。售前与客服可直接告知用户“按页面引导操作即可”。</div></div>
+<p class="muted" style="font-size:9.6pt">术语对照：API Key（密钥，工具调用的身份凭证）· Base URL（接口地址）· 模型名称（需与目录完全一致）· 并发（同时处理的请求数，默认 5）· Token（模型计量单位）。</p>
+
+<h2><span class="num">06</span>用户分层与沟通策略</h2>
+<table><tr><th>类型</th><th>识别信号</th><th>沟通策略</th><th>推荐组合</th></tr>
+<tr><td>入门体验型</td><td>询问基础概念、担心无法使用</td><td>以流程说明为主，强调教程与售后</td><td>¥5.8 体验 + gpt-6.2-astra</td></tr>
+<tr><td>AI 编程型</td><td>关注工具兼容与模型效果</td><td>介绍编程模型、长上下文与 fast 模式</td><td>¥48 / ¥98 + codex 或 Claude</td></tr>
+<tr><td>高频重度型</td><td>多工具并行、出现 429</td><td>说明并发机制，推荐长期额度</td><td>¥98 + 并发 10 / 20</td></tr>
+<tr><td>成本敏感型</td><td>比较价格</td><td>不参与价格竞争，强调稳定性与售后</td><td>¥5.8 体验 + 轻量档模型</td></tr></table>
+
+<h2><span class="num">07</span>沟通规范</h2>
+<div class="callout rose"><i data-i="shield" data-tone="rose"></i><div><ul style="margin:0">
+<li><b>平台合规：</b>在第三方交易平台咨询中，统一使用“大模型 / AI 编程模型 / API 接口”等表述，不进行站外导流。</li>
+<li><b>不作绝对承诺：</b>禁止使用“绝对安全”“绝对不会出问题”“全网最低价”“与官方完全一致”等表述。</li>
+<li><b>提前告知规则：</b>虚拟商品兑换后不支持退款，首次购买推荐体验规格。</li>
+<li><b>安全提醒：</b>提醒用户不得公开分享 API 密钥。</li></ul></div></div>
+<div class="callout blue"><i data-i="target" data-tone="blue"></i><div><b class="t">服务目标</b>　用户在沟通结束后能够明确：服务能解决什么问题、如何完成接入、遇到问题时由谁负责。</div></div>
+<div class="foot"><span>青岚 · 产品手册 v3.4</span><span>内部资料 · 请勿外传</span></div>
+<script src="../js/icons.js"></script>
+</body></html>
